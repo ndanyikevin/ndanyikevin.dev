@@ -80,6 +80,9 @@ export interface WorkItem {
     title: string;
     description: string;
     bgImage: string;
+    link?: string;
+    status?: "Live" | "In Development";
+    stack?: string[];
 }
 
 export interface ServiceItem {
@@ -98,55 +101,83 @@ export interface InfoItem {
 
 export const workData: WorkItem[] = [
     {
-        title: "Frontend project",
-        description: "Web Design",
+        title: "Forexhighway",
+        description: "Trade education, journaling & investment platform",
         bgImage: "/work-1.png",
+        link: "https://forexhigway.vercel.app",
+        status: "Live",
+        stack: ["SolidStart", "Hono", "Drizzle ORM", "Neon PostgreSQL", "Expo"],
     },
     {
-        title: "Geo based app",
-        description: "Mobile App",
-        bgImage: "/work-2.png",
+        title: "AI Trade Journal & Risk Agent",
+        description: "Tool-calling LLM agent auditing trade logs & rule adherence",
+        bgImage: "/work-1.png",
+        link: "#contact",
+        status: "In Development",
+        stack: ["Python", "FastAPI", "Google GenAI SDK", "Pydantic", "PostgreSQL"],
     },
     {
-        title: "Photography site",
-        description: "Web Design",
-        bgImage: "/work-3.png",
-    },
-    {
-        title: "UI/UX designing",
-        description: "UI/UX Design",
+        title: "Multi-Tenant Knowledge RAG",
+        description: "Cited Q&A assistant with pgvector retrieval & eval benchmarks",
         bgImage: "/work-4.png",
+        link: "#contact",
+        status: "In Development",
+        stack: ["Python", "FastAPI", "pgvector", "Embeddings", "Eval Harness"],
+    },
+    {
+        title: "School Management System",
+        description: "Multi-tenant CBC & 8-4-4 school ERP & timetabling",
+        bgImage: "/work-2.png",
+        link: "#contact",
+        status: "In Development",
+        stack: ["TanStack Start", "Hono", "Drizzle ORM", "PostgreSQL", "React Native"],
+    },
+    {
+        title: "Brandflare Woodworks",
+        description: "Custom carpentry web storefront & production ERP",
+        bgImage: "/work-3.png",
+        link: "https://brandflarewoodworks.com",
+        status: "Live",
+        stack: ["TypeScript", "Hono", "Drizzle ORM", "PostgreSQL", "Nginx"],
+    },
+    {
+        title: "Hospital Management (HMIS)",
+        description: "Multi-tenant facility & clinical operations platform",
+        bgImage: "/work-4.png",
+        link: "#contact",
+        status: "In Development",
+        stack: ["TanStack Start", "Hono", "Drizzle ORM", "Better Auth", "Neon"],
     },
 ];
 
 export const serviceData: ServiceItem[] = [
     {
         icon: assets.web_icon,
-        title: "Web design",
+        title: "Full-Stack Web Platforms",
         description:
-            "I specialize in crafting sleek, responsive websites that reflect your brand’s identity and engage your audience effectively.",
-        link: "",
+            "End-to-end web applications and multi-tenant ERPs built with SolidStart, TanStack Start, Hono, Drizzle ORM, and PostgreSQL.",
+        link: "#work",
     },
     {
         icon: assets.mobile_icon,
-        title: "Mobile app",
+        title: "Cross-Platform Mobile Apps",
         description:
-            "I develop high-performance, cross-platform mobile apps with React Native, delivering seamless user experiences on both Android and iOS",
-        link: "",
+            "Native-feel iOS and Android apps built with React Native, Expo Router, and NativeWind connected to typed backend APIs.",
+        link: "#work",
     },
     {
         icon: assets.ui_icon,
-        title: "UI/UX design",
+        title: "Design Systems & UI Engineering",
         description:
-            "From wireframes to final visuals, I design user interfaces that are not only beautiful but also highly functional and user-centered.",
-        link: "",
+            "Accessible, token-driven component libraries and responsive interfaces styled with Tailwind CSS and modular SCSS.",
+        link: "#work",
     },
     {
         icon: assets.graphics_icon,
-        title: "Database Management",
+        title: "Fintech & Trading Tooling",
         description:
-            "I help businesses streamline operations by building and maintaining robust database systems tailored to their workflows.",
-        link: "",
+            "Custom trade journaling dashboards, analytical portals, and MetaTrader 5 indicators engineered for clean execution.",
+        link: "#work",
     },
 ];
 
@@ -154,20 +185,20 @@ export const infoList: InfoItem[] = [
     {
         icon: assets.code_icon,
         iconDark: assets.code_icon_dark,
-        title: "Languages",
-        description: "HTML, CSS, JavaScript React Js, Next Js",
+        title: "Core Stack",
+        description: "TypeScript, SolidJS, React, Hono, Drizzle ORM, PostgreSQL, Python",
     },
     {
         icon: assets.edu_icon,
         iconDark: assets.edu_icon_dark,
-        title: "Education",
-        description: "B.Tech in Computer Science",
+        title: "Background",
+        description: "Full-Stack Engineer, Chief Investment Analyst & STEM Educator",
     },
     {
         icon: assets.project_icon,
         iconDark: assets.project_icon_dark,
-        title: "Projects",
-        description: "Built more than 5 projects",
+        title: "Systems Built",
+        description: "Fintech, Multi-Tenant School & Hospital ERPs, Custom Business Apps",
     },
 ];
 

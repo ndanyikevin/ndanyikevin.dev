@@ -79,9 +79,9 @@ export default function Work(props: WorkProps) {
                 }}
                 class="mx-auto mt-5 mb-12 max-w-2xl text-center font-ovo text-lg opacity-0"
             >
-                My latest work showcases a responsive, high-performance web application
-                built with React.js, demonstrating expertise in modern frontend
-                development and seamless user experience.
+                My latest work spans full-stack web platforms, multi-tenant ERPs, and
+                production AI systems—combining SolidJS, React, TypeScript, and Python to
+                deliver reliable, high-performance user experiences.
             </p>
 
             <div
