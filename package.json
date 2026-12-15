@@ -9,7 +9,7 @@
     "serve": "vite preview",
     "test": "vitest",
     "lint": "oxlint src",
-    "start": "node --env-file-if-exists=.env dist/server/node.js"
+    "start": "node --env-file-if-exists=.env scripts/serve-node.mjs"
   },
   "license": "MIT",
   "devDependencies": {
