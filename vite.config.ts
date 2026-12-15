@@ -2,6 +2,7 @@ import { fileRoutes } from 'filesystem-routing/vite';
 import { defineConfig } from 'vitest/config';
 import solid from '@solidjs/vite-plugin';
 import tailwindcss from "@tailwindcss/vite"
+import { nitro } from 'nitro/vite';
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
@@ -14,6 +15,7 @@ export default defineConfig({
     solid({ start: { nodeServer: true }, ssr: true, extensions: ['.jsx', '.tsx'], diagnostics: true }),
     fileRoutes({ types: true }),
     tailwindcss(),
+    nitro(),
   ],
   server: {
     port: 3000,
