@@ -1,0 +1,39 @@
+@layer ui-sdk;
+
+@import "tailwindcss";
+@import "./solid-ui.css";
+@import "@fontsource/outfit";
+@import "@fontsource/ovo";
+@import "@fontsource/bokor";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* .nav-bar__button {
+  padding: 10px 20px;
+  margin-top: 10px;
+} */
+
+@theme {
+  --color-lightHover: #fcf4ff;
+  --color-darkHover: #2a004a;
+  --color-darkTheme: #11001f;
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+  --font-ovo: "Ovo", serif;
+
+  --shadow-black: 4px 4px #000;
+  --shadow-white: 4px 4px #fff;
+
+  --grid-template-columns-auto: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+@theme inline {
+  --font-main: "Bokor", system-ui, cursive;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+}

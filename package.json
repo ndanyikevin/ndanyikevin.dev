@@ -1,28 +1,44 @@
 {
-  "name": "nka-portfolio",
-  "version": "0.1.0",
-  "private": true,
+  "name": "example-basic",
+  "version": "0.0.0",
+  "description": "",
+  "type": "module",
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview",
+    "test": "vitest",
+    "lint": "oxlint src",
+    "start": "node --env-file-if-exists=.env dist/server/node.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@solidjs/diagnostics": "^2.0.0",
+    "@solidjs/testing-library": "^1.0.0-rc.2",
+    "@solidjs/vite-plugin": "^3.0.0",
+    "@testing-library/jest-dom": "^7.0.0",
+    "eslint-plugin-solid": "~0.20.0",
+    "filesystem-routing": "0.5.0",
+    "jsdom": "^31.0.0",
+    "oxlint": "~1.92.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.1.5",
+    "vitest": "^5.0.0"
   },
   "dependencies": {
-    "motion": "^12.6.5",
-    "next": "15.2.4",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
-  "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "15.2.4",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/bokor": "^5.3.1",
+    "@fontsource/outfit": "^5.3.1",
+    "@fontsource/ovo": "^5.3.1",
+    "@solidjs/meta": "^2.0.0",
+    "@solidjs/router": "^2.0.0",
+    "@solidjs/web": "^2.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "solid-js": "^2.0.0",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.4.0"
   }
 }
