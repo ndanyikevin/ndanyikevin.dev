@@ -2,9 +2,12 @@
 
 @import "tailwindcss";
 @import "./solid-ui.css";
-@import "@fontsource/outfit";
-@import "@fontsource/ovo";
-@import "@fontsource/bokor";
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/outfit/700.css";
+@import "@fontsource/ovo/400.css";
+@import "@fontsource/bokor/400.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

@@ -1,30 +1,53 @@
 import { Meta, Title } from "@solidjs/meta";
-// import Navbar from "../components/layout/Navbar";
-// import Footer from "../components/layout/Footer";
-// import Hero from "../components/sections/Hero";
-// import About from "../components/sections/About";
-// import Projects from "../components/sections/Projects";
-// import Contact from "../components/sections/Contact";
+import { createEffect, createSignal } from "solid-js";
+import Navbar from "~/components/Navbar";
+import Header from "~/components/Header";
+import About from "~/components/About";
+import Services from "~/components/Services";
+import Work from "~/components/Work";
+import Contact from "~/components/Contact";
+import Footer from "~/components/Footer";
 
 export default function Home() {
+  const [isDarkMode, setIsDarkMode] = createSignal<boolean>(false);
+
+  const updateDarkMode = (next: boolean | ((prev: boolean) => boolean)): void => {
+    const current = isDarkMode();
+    const resolved: boolean =
+      typeof next === "function" ? (next as (prev: boolean) => boolean)(current) : next;
+
+    setIsDarkMode(() => resolved);
+
+    if (typeof document !== "undefined") {
+      document.documentElement.classList.toggle("dark", resolved);
+      localStorage.theme = resolved ? "dark" : "";
+    }
+  };
+
+  createEffect(
+    () => typeof window !== "undefined",
+    (isClient) => {
+      if (!isClient) return;
+      const prefersDark =
+        localStorage.theme === "dark" ||
+        (!("theme" in localStorage) &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
+      updateDarkMode(prefersDark);
+    }
+  );
+
   return (
     <>
       <Title>ndanyikevin | portfolio</Title>
-      <Meta
-        name="description"
-        content="Full-stack software engineer portfolio for Kevin Ndanyi."
-      />
+      <Meta name="description" content="portfolio website for ndanyikevin" />
 
-      {/* <Navbar />
-
-      <main>
-        <Hero />
-        <About />
-        <Projects />
-        <Contact />
-      </main>
-
-      <Footer /> */}
+      <Navbar isDarkMode={isDarkMode()} setIsDarkMode={updateDarkMode} />
+      <Header />
+      <About isDarkMode={isDarkMode()} />
+      <Services isDarkMode={isDarkMode()} />
+      <Work isDarkMode={isDarkMode()} />
+      <Contact />
+      <Footer isDarkMode={isDarkMode()} />
     </>
   );
 }
